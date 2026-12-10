@@ -5,7 +5,7 @@
   /* ---------- CONFIGURACIÓN ---------- */
   // Pegar aquí la URL de la implementación de Apps Script (termina en /exec).
   // Si queda vacía, el sitio muestra datos de ejemplo.
-  const API_URL = 'https://script.google.com/macros/s/AKfycbwju6SpgUGrIhiivhtyQlmi8Hy8RywK8emjFOoDssIciKjQNWXAfcwDOG82R-ptFmJK/exec';
+  const API_URL = '';
 
   // Nombre visible de cada categoría (la clave es el id de la sección en el HTML)
   const CATEGORIAS = {
@@ -72,7 +72,7 @@
 
     $$('.grid').forEach(grid => {
       const cat = grid.dataset.cat;
-      const list = cat === 'recientes' ? events.slice(0, 6) : events.filter(e => e.categoria === cat);
+      const list = events.filter(e => e.categoria === cat);
       grid.replaceChildren();
       if (!list.length) {
         grid.append(el('p', 'state', 'Todavía no hay publicaciones en esta sección. Pronto se irán sumando.'));
