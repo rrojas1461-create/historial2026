@@ -5,7 +5,7 @@
   /* ---------- CONFIGURACIÓN ---------- */
   // Pegar aquí la URL de la implementación de Apps Script (termina en /exec).
   // Si queda vacía, el sitio muestra datos de ejemplo.
-  const API_URL = 'https://script.google.com/macros/s/AKfycbx2nDiH5uBx4OGqBsiYDb1GV3bVyzg5nieH7ZUrS_VJuth7y-mNQk1kUYBjw3LlljnQ/exec';
+  const API_URL = '';
 
   // Nombre visible de cada categoría (la clave es el id de la sección en el HTML)
   const CATEGORIAS = {
@@ -60,7 +60,7 @@
     body.append(el('span', 'chip', CATEGORIAS[ev.categoria] || 'Historial'), el('h3', '', ev.titulo));
     const meta = [ev.grados, formatDate(ev.fecha)].filter(Boolean).join(' · ');
     if (meta) body.append(el('p', 'meta', meta));
-    if (ev.resena) body.append(el('p', 'sum', ev.resena));
+    if (ev.resena && ev.resena !== ev.titulo) body.append(el('p', 'sum', ev.resena));
     card.append(holder, body);
     card.addEventListener('click', () => openModal(ev));
     return card;
@@ -101,7 +101,7 @@
     $('#mCat').textContent = CATEGORIAS[ev.categoria] || 'Historial';
     $('#mTitle').textContent = ev.titulo;
     $('#mMeta').textContent = [ev.grados && 'Participan: ' + ev.grados, formatDate(ev.fecha)].filter(Boolean).join(' · ');
-    $('#mText').textContent = ev.resena || 'Esta publicación todavía no tiene reseña.';
+    $('#mText').textContent = ev.resena || '';
     showPhoto();
     modal.hidden = false; document.body.style.overflow = 'hidden'; $('#mClose').focus();
   }

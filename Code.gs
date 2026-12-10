@@ -14,9 +14,14 @@
  * 6. Pegá esa URL en API_URL dentro de script.js.
  * 7. Si modificás este código, hay que crear una NUEVA VERSIÓN de la implementación.
  *
- * PREGUNTAS DEL FORMULARIO (los títulos pueden variar; se buscan por palabra clave):
- *   Categoría (lista desplegable con las 7 secciones) · Título · Grado/s ·
- *   Reseña · Fecha del evento · Fotografías (carga de archivos o enlaces)
+ * PREGUNTAS DEL FORMULARIO (se buscan por palabra clave en el encabezado de cada columna):
+ *   Grado / Sección ......... columnas con "grado" o "secci" (también grillas: "Grado [PRIMERO]")
+ *   TIPO DE ACTIVIDAD ....... categoría (acto, proyecto, salida, jornada, encuentro, deportiva/cultural, distinción)
+ *   Breve descripción ....... reseña; su primera frase se usa como título
+ *   Adjuntar Imágenes ....... hasta 10 archivos subidos a Drive
+ *   Marca temporal .......... se usa como fecha si no hay una pregunta con "fecha"
+ * Opcional: si agregás preguntas "Título" o "Fecha del evento", el script las usa automáticamente.
+ * Si algo no aparece en el sitio, ejecutá diagnostico() y mirá el registro de ejecución.
  *
  * FOTOS: el Forms guarda los archivos subidos en una carpeta de Drive del dueño del formulario.
  * El script las pasa a "cualquiera con el enlace puede ver" y devuelve URLs de miniatura aptas para <img>.
@@ -29,14 +34,16 @@ var PHOTO_WIDTH = 1600;                         // Ancho de las imágenes servid
 
 // Palabras clave del encabezado -> campo interno
 var COLUMNAS = {
-  categoria: ['categor'], titulo: ['título', 'titulo'], grados: ['grado'],
-  resena: ['reseña', 'resena', 'descripci'], fecha: ['fecha'], fotos: ['foto', 'imagen']
+  categoria: ['tipo de', 'categor'], titulo: ['título', 'titulo'],
+  resena: ['descripci', 'reseña', 'resena'], fecha: ['fecha'],
+  fotos: ['imagen', 'foto'], marca: ['marca temporal', 'timestamp']
 };
+var COLUMNAS_GRADO = ['grado', 'secci']; // pueden ser varias columnas
 
 // Palabras clave del valor de categoría -> id de sección en el sitio
 var CATEGORIAS = [
   ['acto', 'actos'], ['proyecto', 'proyectos'], ['jornada', 'jornadas'], ['salida', 'salidas'],
-  ['deport', 'actividades'], ['cultural', 'actividades'], ['recreativ', 'actividades'],
+  ['deport', 'actividades'], ['cultur', 'actividades'], ['recreativ', 'actividades'],
   ['encuentro', 'encuentros'], ['exposici', 'encuentros'], ['distinci', 'distinciones']
 ];
 
@@ -59,24 +66,76 @@ function leerEventos() {
   if (values.length < 2) return [];
 
   var idx = mapearColumnas(values[0]);
+  var gradoCols = columnasGrado(values[0], idx);
   var tz = ss.getSpreadsheetTimeZone();
   var eventos = [];
 
   for (var i = 1; i < values.length; i++) {
     var row = values[i];
-    var titulo = texto(row[idx.titulo]);
-    if (!titulo) continue; // registro vacío: se ignora
+    var categoria = clasificar(texto(row[idx.categoria]));
+    var grados = armarGrados(row, gradoCols);
+    var resena = texto(row[idx.resena]);
+    var fotos = procesarFotos(texto(row[idx.fotos]));
+    var titulo = texto(row[idx.titulo]) || tituloDesde(resena, texto(row[idx.categoria]), grados);
+
+    if (!resena && !fotos.length && !texto(row[idx.titulo])) continue; // fila vacía: se ignora
 
     eventos.push({
-      categoria: clasificar(texto(row[idx.categoria])),
+      categoria: categoria,
       titulo: titulo,
-      grados: texto(row[idx.grados]),
-      resena: texto(row[idx.resena]),
-      fecha: fechaISO(row[idx.fecha], tz),
-      fotos: procesarFotos(texto(row[idx.fotos]))
+      grados: grados,
+      resena: resena,
+      fecha: fechaISO(row[idx.fecha], tz) || fechaISO(row[idx.marca], tz),
+      fotos: fotos
     });
   }
   return eventos;
+}
+
+/** Título automático: primera frase de la descripción (máx. 70 caracteres). */
+function tituloDesde(resena, tipo, grados) {
+  if (resena) {
+    var frase = resena.split(/[.\n!?]/)[0].trim();
+    if (frase.length > 70) frase = frase.slice(0, 67).replace(/\s+\S*$/, '') + '…';
+    if (frase) return frase;
+  }
+  return [tipo || 'Actividad escolar', grados].filter(Boolean).join(' · ');
+}
+
+/** Columnas de grado/sección (acepta varias, incluidas grillas "Grado [PRIMERO]"). */
+function columnasGrado(headers, idx) {
+  var cols = [];
+  headers.forEach(function (h, i) {
+    var t = String(h).toLowerCase();
+    if (i !== idx.categoria && COLUMNAS_GRADO.some(function (k) { return t.indexOf(k) !== -1; })) cols.push({ i: i, h: String(h) });
+  });
+  return cols;
+}
+
+function armarGrados(row, cols) {
+  var partes = [];
+  cols.forEach(function (c) {
+    var v = texto(row[c.i]);
+    if (!v) return;
+    var b = c.h.match(/\[(.+)\]/); // grilla: el grado va entre corchetes
+    var p = b ? capitalizar(b[1]) + ' (' + v + ')' : (/secci/i.test(c.h) ? 'Sección ' + v : capitalizar(v));
+    if (partes.indexOf(p) === -1) partes.push(p); // evita repetidos
+  });
+  return partes.join(', ');
+}
+
+function capitalizar(t) { return t.charAt(0).toUpperCase() + t.slice(1).toLowerCase(); }
+
+/** Ejecutar a mano desde el editor para verificar qué columnas se detectaron. */
+function diagnostico() {
+  var ss = SHEET_ID ? SpreadsheetApp.openById(SHEET_ID) : SpreadsheetApp.getActive();
+  var sheet = ss.getSheetByName(SHEET_NAME) || ss.getSheets()[0];
+  var headers = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0];
+  var idx = mapearColumnas(headers);
+  Logger.log('Encabezados: ' + JSON.stringify(headers));
+  Logger.log('Detectadas: ' + JSON.stringify(idx));
+  Logger.log('Columnas de grado: ' + JSON.stringify(columnasGrado(headers, idx)));
+  Logger.log('Eventos leídos: ' + leerEventos().length);
 }
 
 function mapearColumnas(headers) {
