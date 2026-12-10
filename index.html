@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Historial Escolar 2026 · Escuela N° 1-461 “Ricardo Rojas”</title>
+<meta name="description" content="Memoria digital del ciclo lectivo 2026 de la Escuela N° 1-461 “Ricardo Rojas”.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ============ MENÚ (sticky; hamburguesa en móvil) ============ -->
+<header class="nav" id="nav">
+  <a class="nav__brand" href="#inicio" aria-label="Ir al inicio">
+    <img src="logo.png" alt="" class="logo-img" onerror="this.style.display='none'">
+    <span>Historial 2026</span>
+  </a>
+  <button class="nav__toggle" id="navToggle" aria-expanded="false" aria-controls="navList" aria-label="Abrir menú">
+    <span></span><span></span><span></span>
+  </button>
+  <nav>
+    <ul class="nav__list" id="navList">
+      <li><a href="#inicio">Inicio</a></li>
+      <li><a href="#actos">Actos escolares</a></li>
+      <li><a href="#proyectos">Proyectos institucionales</a></li>
+      <li><a href="#jornadas">Jornadas de reflexión</a></li>
+      <li><a href="#salidas">Salidas educativas</a></li>
+      <li><a href="#actividades">Deportivas, culturales y recreativas</a></li>
+      <li><a href="#encuentros">Encuentros y exposiciones</a></li>
+      <li><a href="#distinciones">Distinciones</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <!-- ============ HERO / INICIO ============ -->
+  <section class="hero" id="inicio">
+    <div class="hero__content">
+      <img src="logo.png" alt="Logo de la escuela" class="hero__logo" onerror="this.style.display='none'">
+      <p class="hero__school">Escuela N° 1-461 “Ricardo Rojas”</p>
+      <h1>Historial Escolar 2026</h1>
+      <!-- EDITAR: frase institucional -->
+      <p class="hero__phrase">Cada experiencia compartida es una página de nuestra historia.</p>
+      <a class="btn" href="#recientes">Recorrer el año</a>
+    </div>
+  </section>
+
+  <section class="section" id="recientes">
+    <div class="wrap">
+      <h2>Lo más reciente</h2>
+      <p class="section__intro">Los últimos momentos que la comunidad fue sumando a la memoria del año.</p>
+      <div class="grid" data-cat="recientes"></div>
+    </div>
+  </section>
+
+  <!-- ============ SECCIONES POR CATEGORÍA ============ -->
+  <section class="section alt" id="actos"><div class="wrap">
+    <h2>Actos escolares</h2><p class="section__intro">Fechas patrias y celebraciones que nos reúnen.</p>
+    <div class="grid" data-cat="actos"></div></div></section>
+
+  <section class="section" id="proyectos"><div class="wrap">
+    <h2>Proyectos institucionales</h2><p class="section__intro">Lo que construimos entre todos durante el año.</p>
+    <div class="grid" data-cat="proyectos"></div></div></section>
+
+  <section class="section alt" id="jornadas"><div class="wrap">
+    <h2>Jornadas de reflexión</h2><p class="section__intro">Espacios para pensar, dialogar y aprender juntos.</p>
+    <div class="grid" data-cat="jornadas"></div></div></section>
+
+  <section class="section" id="salidas"><div class="wrap">
+    <h2>Salidas educativas</h2><p class="section__intro">Aprender fuera del aula.</p>
+    <div class="grid" data-cat="salidas"></div></div></section>
+
+  <section class="section alt" id="actividades"><div class="wrap">
+    <h2>Actividades deportivas, culturales y recreativas</h2><p class="section__intro">Movimiento, arte y juego.</p>
+    <div class="grid" data-cat="actividades"></div></div></section>
+
+  <section class="section" id="encuentros"><div class="wrap">
+    <h2>Participación en encuentros y exposiciones</h2><p class="section__intro">Cuando la escuela sale a mostrar lo que hace.</p>
+    <div class="grid" data-cat="encuentros"></div></div></section>
+
+  <section class="section alt" id="distinciones"><div class="wrap">
+    <h2>Distinciones</h2><p class="section__intro">Reconocimientos que celebran el esfuerzo de la comunidad.</p>
+    <div class="grid" data-cat="distinciones"></div></div></section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <img src="logo.png" alt="Logo de la escuela" class="footer__logo" onerror="this.style.display='none'">
+  <p class="footer__school">Escuela N° 1-461 “Ricardo Rojas”</p>
+  <p class="footer__phrase">Cada experiencia compartida es una página de nuestra historia.</p>
+  <p>Ciclo lectivo 2026 · Historial 2026</p>
+</footer>
+
+<!-- ============ MODAL / GALERÍA ============ -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle" hidden>
+  <div class="modal__box">
+    <button class="modal__close" id="mClose" aria-label="Cerrar">×</button>
+    <div class="gallery" id="mGallery">
+      <img id="mImg" alt="">
+      <button class="gallery__btn prev" id="mPrev" aria-label="Foto anterior">‹</button>
+      <button class="gallery__btn next" id="mNext" aria-label="Foto siguiente">›</button>
+      <span class="gallery__count" id="mCount"></span>
+    </div>
+    <div class="modal__body">
+      <p class="chip" id="mCat"></p>
+      <h3 id="mTitle"></h3>
+      <p class="meta" id="mMeta"></p>
+      <p class="modal__text" id="mText"></p>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

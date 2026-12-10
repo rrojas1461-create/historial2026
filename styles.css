@@ -1,0 +1,108 @@
+/* ===== HISTORIAL ESCOLAR 2026 · estilos (mobile first) ===== */
+:root{
+  /* Colores institucionales: cambiar acá */
+  --primary:#1d4f91;      /* azul institucional */
+  --primary-dark:#12315c;
+  --accent:#f0b429;       /* amarillo sol */
+  --paper:#ffffff;
+  --paper-alt:#eef3f9;
+  --ink:#1b2433;
+  --muted:#5b6678;
+  --hero-img:url("hero.jpg"); /* foto de fondo de la portada */
+  --radius:14px;
+  --f-title:"Young Serif",Georgia,serif;
+  --f-body:"Nunito Sans",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{font:400 1.05rem/1.6 var(--f-body);color:var(--ink);background:var(--paper)}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+/* Menú */
+.nav{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+  padding:.6rem 1rem;background:var(--primary-dark);color:#fff;min-height:56px}
+.nav__brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;font:1.1rem var(--f-title)}
+.logo-img{height:34px;width:auto}
+.nav__toggle{background:none;border:0;padding:.5rem;cursor:pointer;display:grid;gap:5px}
+.nav__toggle span{width:24px;height:2px;background:#fff;transition:.25s}
+.nav__toggle[aria-expanded=true] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.nav__toggle[aria-expanded=true] span:nth-child(2){opacity:0}
+.nav__toggle[aria-expanded=true] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.nav__list{list-style:none;padding:0;position:absolute;left:0;right:0;top:100%;background:var(--primary-dark);
+  max-height:0;overflow:hidden;transition:max-height .35s ease}
+.nav__list.open{max-height:80vh;overflow:auto}
+.nav__list a{display:block;padding:.85rem 1.2rem;text-decoration:none;border-top:1px solid rgba(255,255,255,.12)}
+.nav__list a.active{color:var(--accent);font-weight:700}
+
+/* Hero */
+.hero{min-height:88vh;display:grid;place-items:center;text-align:center;color:#fff;padding:2rem 1.2rem;
+  background:linear-gradient(rgba(12,30,60,.72),rgba(12,30,60,.78)),var(--hero-img) center/cover,var(--primary-dark)}
+.hero__logo{height:110px;margin:0 auto 1rem;animation:rise .9s ease both}
+.hero__school{font-size:1.1rem;font-weight:600;letter-spacing:.02em}
+.hero h1{font:clamp(2.4rem,9vw,5rem)/1.05 var(--f-title);margin:.6rem 0 1rem;animation:rise .9s .15s ease both}
+.hero__phrase{max-width:34ch;margin:0 auto 1.8rem;font-size:1.2rem;opacity:.95}
+.btn{display:inline-block;background:var(--accent);color:var(--ink);font-weight:700;text-decoration:none;
+  padding:.8rem 1.6rem;border-radius:999px;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+/* Secciones */
+.section{padding:3.5rem 1rem}
+.section.alt{background:var(--paper-alt)}
+.wrap{max-width:1160px;margin:auto}
+.section h2{font:clamp(1.6rem,5vw,2.4rem)/1.15 var(--f-title);color:var(--primary-dark);
+  border-left:6px solid var(--accent);padding-left:.8rem}
+.section__intro{color:var(--muted);margin:.6rem 0 2rem;max-width:60ch}
+
+/* Tarjetas */
+.grid{display:grid;gap:1.4rem;grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
+.card{background:#fff;border-radius:var(--radius);overflow:hidden;cursor:pointer;text-align:left;border:0;padding:0;
+  font:inherit;color:inherit;box-shadow:0 2px 10px rgba(18,49,92,.12);transition:transform .25s,box-shadow .25s;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-4px);box-shadow:0 10px 24px rgba(18,49,92,.2)}
+.card__img{aspect-ratio:4/3;width:100%;object-fit:cover;background:linear-gradient(135deg,var(--primary),var(--primary-dark))}
+.card__img.empty{display:grid;place-items:center;color:rgba(255,255,255,.8);font-size:3rem}
+.card__body{padding:1rem 1.1rem 1.2rem;display:grid;gap:.35rem}
+.chip{display:inline-block;justify-self:start;background:var(--paper-alt);color:var(--primary);font-size:.82rem;font-weight:700;padding:.15rem .7rem;border-radius:999px}
+.card h3{font:1.25rem/1.25 var(--f-title);color:var(--primary-dark)}
+.meta{font-size:.9rem;color:var(--muted)}
+.card p.sum{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.state{grid-column:1/-1;padding:1.4rem;border:2px dashed #b9c6d9;border-radius:var(--radius);color:var(--muted);text-align:center}
+.skeleton{height:280px;border-radius:var(--radius);background:linear-gradient(90deg,#e3e9f1 25%,#f1f4f8 50%,#e3e9f1 75%);background-size:200% 100%;animation:sh 1.3s infinite}
+@keyframes sh{to{background-position:-200% 0}}
+
+/* Modal */
+.modal{position:fixed;inset:0;z-index:100;background:rgba(10,20,40,.82);display:grid;place-items:center;padding:.6rem;animation:fade .25s}
+.modal[hidden]{display:none}
+.modal__box{background:#fff;border-radius:var(--radius);width:min(920px,100%);max-height:94vh;overflow:auto;position:relative}
+.modal__close{position:absolute;top:.5rem;right:.6rem;z-index:3;width:40px;height:40px;border-radius:50%;border:0;
+  background:rgba(0,0,0,.6);color:#fff;font-size:1.6rem;cursor:pointer}
+.gallery{position:relative;background:#0c1626}
+.gallery img{width:100%;max-height:62vh;object-fit:contain;margin:auto}
+.gallery__btn{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;
+  background:rgba(255,255,255,.85);font-size:1.8rem;cursor:pointer}
+.prev{left:.6rem}.next{right:.6rem}
+.gallery__count{position:absolute;bottom:.5rem;right:.7rem;background:rgba(0,0,0,.6);color:#fff;font-size:.85rem;padding:.1rem .6rem;border-radius:999px}
+.gallery.single .gallery__btn,.gallery.single .gallery__count{display:none}
+.modal__body{padding:1.2rem 1.4rem 1.6rem;display:grid;gap:.5rem}
+.modal__body h3{font:1.6rem/1.2 var(--f-title);color:var(--primary-dark)}
+.modal__text{white-space:pre-line;max-width:68ch}
+@keyframes fade{from{opacity:0}}
+
+/* Footer */
+.footer{background:var(--primary-dark);color:#fff;text-align:center;padding:2.5rem 1rem;display:grid;gap:.3rem;justify-items:center}
+.footer__logo{height:80px;margin-bottom:.5rem}
+.footer__school{font:1.3rem var(--f-title)}
+.footer__phrase{opacity:.85;font-style:italic}
+
+/* Escritorio */
+@media(min-width:1000px){
+  .nav__toggle{display:none}
+  .nav__list{position:static;max-height:none;overflow:visible;display:flex;background:none;gap:.1rem}
+  .nav__list a{border:0;padding:.5rem .55rem;font-size:.82rem;border-radius:6px}
+  .nav__list a:hover{background:rgba(255,255,255,.12)}
+  .section{padding:5rem 2rem}
+  .modal__box{display:grid}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
