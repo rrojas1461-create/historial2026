@@ -24,7 +24,7 @@ a{color:inherit}
 .nav{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
   padding:.6rem 1rem;background:var(--primary-dark);color:#fff;min-height:56px}
 .nav__brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;font:1.1rem var(--f-title)}
-.logo-img{height:34px;width:auto}
+.logo-img{height:38px;width:auto}
 .nav__toggle{background:none;border:0;padding:.5rem;cursor:pointer;display:grid;gap:5px}
 .nav__toggle span{width:24px;height:2px;background:#fff;transition:.25s}
 .nav__toggle[aria-expanded=true] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
@@ -39,7 +39,7 @@ a{color:inherit}
 /* Hero */
 .hero{min-height:88vh;display:grid;place-items:center;text-align:center;color:#fff;padding:2rem 1.2rem;
   background:linear-gradient(rgba(12,30,60,.72),rgba(12,30,60,.78)),var(--hero-img) center/cover,var(--primary-dark)}
-.hero__logo{height:110px;margin:0 auto 1rem;animation:rise .9s ease both}
+.hero__logo{height:clamp(130px,22vw,190px);margin:0 auto 1rem;animation:rise .9s ease both}
 .hero__school{font-size:1.1rem;font-weight:600;letter-spacing:.02em}
 .hero h1{font:clamp(2.4rem,9vw,5rem)/1.05 var(--f-title);margin:.6rem 0 1rem;animation:rise .9s .15s ease both}
 .hero__phrase{max-width:34ch;margin:0 auto 1.8rem;font-size:1.2rem;opacity:.95}
@@ -92,7 +92,7 @@ a{color:inherit}
 
 /* Footer */
 .footer{background:var(--primary-dark);color:#fff;text-align:center;padding:2.5rem 1rem;display:grid;gap:.3rem;justify-items:center}
-.footer__logo{height:80px;margin-bottom:.5rem}
+.footer__logo{height:96px;margin-bottom:.5rem}
 .footer__school{font:1.3rem var(--f-title)}
 .footer__phrase{opacity:.85;font-style:italic}
 
