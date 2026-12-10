@@ -5,7 +5,7 @@
   /* ---------- CONFIGURACIÓN ---------- */
   // Pegar aquí la URL de la implementación de Apps Script (termina en /exec).
   // Si queda vacía, el sitio muestra datos de ejemplo.
-  const API_URL = '';
+  const API_URL = 'https://script.google.com/macros/s/AKfycbx2nDiH5uBx4OGqBsiYDb1GV3bVyzg5nieH7ZUrS_VJuth7y-mNQk1kUYBjw3LlljnQ/exec';
 
   // Nombre visible de cada categoría (la clave es el id de la sección en el HTML)
   const CATEGORIAS = {
