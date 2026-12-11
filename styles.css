@@ -4,6 +4,7 @@
   --primary:#1d4f91;      /* azul institucional */
   --primary-dark:#12315c;
   --accent:#f0b429;       /* amarillo sol */
+  --orange:#d9620b;       /* color de las fechas */
   --paper:#ffffff;
   --paper-alt:#eef3f9;
   --ink:#1b2433;
@@ -67,6 +68,9 @@ a{color:inherit}
 .chip{display:inline-block;justify-self:start;background:var(--paper-alt);color:var(--primary);font-size:.82rem;font-weight:700;padding:.15rem .7rem;border-radius:999px}
 .card h3{font:1.25rem/1.25 var(--f-title);color:var(--primary-dark)}
 .meta{font-size:.9rem;color:var(--muted)}
+.fecha{color:var(--orange);font-weight:700;font-size:.92rem;display:flex;align-items:center;gap:.4rem}
+.fecha:empty,.meta:empty{display:none}
+.fecha::before{content:"";width:.5rem;height:.5rem;border-radius:50%;background:var(--orange)}
 .card p.sum{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .state{grid-column:1/-1;padding:1.4rem;border:2px dashed #b9c6d9;border-radius:var(--radius);color:var(--muted);text-align:center}
 .skeleton{height:280px;border-radius:var(--radius);background:linear-gradient(90deg,#e3e9f1 25%,#f1f4f8 50%,#e3e9f1 75%);background-size:200% 100%;animation:sh 1.3s infinite}
